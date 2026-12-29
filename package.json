@@ -1,0 +1,9 @@
+{
+  "name": "build-manager",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build Manager — Arabic construction project management (SSR, no dependencies)",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js" }
+}
