@@ -103,3 +103,12 @@ export { MONTHS, DAYS };
 export function fileSize(kb) {
   return `${nf.format(Number(kb || 0))} ${langState() === 'en' ? 'KB' : 'ك.ب'}`;
 }
+
+// Arabic agrees with the number in four ways, not two: one, the dual, the 3-to-10
+// plural and the 11-and-up singular. The dual already means two, so it stands on
+// its own without a number in front of it.
+export function arCount(n, one, two, few, many) {
+  const v = Math.abs(Number(n) || 0);
+  if (v === 2) return two;
+  return `${v} ${v >= 3 && v <= 10 ? few : v === 1 ? one : many}`;
+}

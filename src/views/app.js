@@ -1,5 +1,5 @@
 import { esc, icon, appShell, tradeIcon, getLang } from './layout.js';
-import { num, money, pct, arDayMonth, arDateTime, fileSize } from '../format.js';
+import { num, money, pct, arDayMonth, arDateTime, fileSize, arCount } from '../format.js';
 import { labelOf } from '../db.js';
 import { optionsOf } from '../enums.js';
 
@@ -323,7 +323,7 @@ export function adminPage({ user, rows, stats, settings, flash, error }) {
 export function staffPage({ user, rows, flash, error }) {
   const content = `
   <div class="card">
-    <div class="card-head"><h3>الموظفون</h3><span class="muted">${num(rows.length)} ${getLang() === 'en' ? 'accounts' : 'حساب'}</span></div>
+    <div class="card-head"><h3>الموظفون</h3><span class="muted">${getLang() === 'en' ? `${num(rows.length)} accounts` : esc(arCount(rows.length, 'حساب', 'حسابان', 'حسابات', 'حساب'))}</span></div>
     ${table(['الاسم', 'البريد', 'الصلاحية', ''], rows.map((u) => `<tr>
       <td><b>${esc(u.name)}</b>${u.id === user.id ? ' <span class="badge badge-info">أنت</span>' : ''}</td>
       <td dir="ltr" style="text-align:right">${esc(u.email)}</td><td>${esc(u.job_title)}</td>
